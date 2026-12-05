@@ -1,6 +1,7 @@
 import torch.nn as nn
 import torch
 from numpy.ma.core import concatenate
+from intervalloss import IntervalChangeFusion
 
 # all vectors have the same dimension
 class LearnableGate(nn.Module):
@@ -130,7 +131,6 @@ class RegionalProxy(nn.Module):
             r_dashed.append(r_dash)
             deltas_r.append(delta_r)
         return r_dashed, deltas_r
-
 
 class TriToken(nn.Module):
     def __init__(self, vision_encoder, token_len, perceiver, d_model, d_proj, batch_size,
